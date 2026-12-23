@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=ForgetMe
+Comment=Review forgotten files and duplicate copies locally
+Comment[ru]=Локальный разбор забытых файлов и дубликатов
+Comment[uk]=Локальний розбір забутих файлів і дублікатів
+Exec=forgetme
+Icon=forgetme
+Terminal=false
+Categories=Utility;FileTools;
+Keywords=Files;Duplicates;Storage;Review;
+StartupNotify=true

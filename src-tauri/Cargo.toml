@@ -1,0 +1,37 @@
+[package]
+name = "forgetme"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+[features]
+default = ["desktop"]
+custom-protocol = ["tauri/custom-protocol"]
+desktop = ["dep:tauri", "dep:gtk", "dep:tauri-build"]
+[build-dependencies]
+tauri-build = { version = "2", optional = true , features = [] }
+[dependencies]
+tauri = {version="=2.13.1", optional=true, features = [] }
+gtk = {version="0.19",optional=true}
+serde = {version="1",features= ["derive"] }
+serde_json="1"
+rusqlite= {version="0.37",features= ["bundled", "functions", "hooks"] }
+tokio= {version="1",features= ["rt-multi-thread", "sync", "time"] }
+rayon="1"
+blake3="1"
+anyhow="1"
+dirs="6"
+libc="0.2"
+rustix= {version="1",features= ["fs", "process"] }
+base64="0.22"
+chrono="0.4"
+lru="0.16"
+regex="1"
+walkdir="2"
+flate2="1"
+[dev-dependencies]
+tempfile="3"
+[profile.dev]
+debug=0
+[profile.release]
+opt-level=2
+strip=true

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/
+.local/
+*.log
+*.sqlite*
+*.pkg.tar.*
+/pkg/
+packaging/src/
+packaging/pkg/
+packaging/*.tar.gz

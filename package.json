@@ -1,0 +1,39 @@
+{
+  "name": "forgetme",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "test": "vitest run --dir tests",
+    "tauri": "tauri",
+    "format": "prettier --write src tests"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5",
+    "@tauri-apps/api": "^2",
+    "@tanstack/react-virtual": "^3",
+    "react": "^19",
+    "react-dom": "^19",
+    "zustand": "^5",
+    "motion": "^12",
+    "lucide-react": "^0.545.0",
+    "echarts": "^6",
+    "highlight.js": "^11"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "vite": "^7",
+    "typescript": "^5.9",
+    "tailwindcss": "^4",
+    "@tailwindcss/vite": "^4",
+    "vitest": "^3",
+    "prettier": "^3",
+    "playwright-core": "^1.56"
+  }
+}

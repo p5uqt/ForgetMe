@@ -1,0 +1,21 @@
+name: Linux checks and release binary
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - run: pacman -Syu --noconfirm --needed git rust nodejs npm webkit2gtk-4.1 gtk3 librsvg xdg-utils libarchive ffmpeg poppler 7zip desktop-file-utils
+      - uses: actions/checkout@v4
+      - run: npm ci --no-fund --no-audit
+      - run: npm run check && npm test
+      - run: desktop-file-validate packaging/forgetme.desktop
+      - run: cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked
+        working-directory: src-tauri
+      - run: bash scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forgetme-arch-x86_64
+          path: src-tauri/target/release/forgetme
